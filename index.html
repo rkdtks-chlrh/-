@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>청소당번 뽑기</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- TailwindCSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- SweetAlert2 CSS & JS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.6.9/dist/sweetalert2.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.6.9/dist/sweetalert2.min.js"></script>
+  
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8fafc;
+    }
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+      color: #2d3748;
+    }
+    button {
+      padding: 12px 24px;
+      font-size: 16px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body class="d-flex flex-column justify-content-center align-items-center min-vh-100">
+
+  <h1 class="text-center">청소당번 뽑기</h1>
+  <button class="btn btn-success" onclick="drawNumbers()">당번 뽑기</button>
+
+  <script>
+    function drawNumbers() {
+      const totalStudents = 30;
+      const numToDraw = 5;
+      const numbers = [];
+
+      // 5명을 중복 없이 뽑기
+      while (numbers.length < numToDraw) {
+        const rand = Math.floor(Math.random() * totalStudents) + 1;
+        if (!numbers.includes(rand)) {
+          numbers.push(rand);
+        }
+      }
+
+      numbers.sort((a, b) => a - b); // 오름차순 정렬
+
+      // SweetAlert2로 결과 띄우기
+      const resultHTML = `
+        <div class="text-center">
+          <h4 class="mb-4">선택된 청소당번:</h4>
+          <div class="flex justify-center space-x-4">
+            ${numbers.map(n => `<div class="bg-blue-500 text-white p-4 rounded-full text-xl font-bold">${n}</div>`).join('')}
+          </div>
+        </div>
+      `;
+
+      // SweetAlert2 모달
+      Swal.fire({
+        title: '당번 뽑기 완료!',
+        html: resultHTML,
+        icon: 'success',
+        confirmButtonText: '확인',
+        confirmButtonColor: '#4CAF50',
+        customClass: {
+          popup: 'rounded-lg shadow-xl',
+        }
+      });
+    }
+  </script>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
